@@ -1,6 +1,8 @@
 # PC Components
 
-A Slovak storefront demo built with Vue 3, TypeScript and Pinia lets you browse PC parts and save a simulated order in your browser.
+[Try the demo](https://1parad0x.github.io/pc-eshop/)
+
+Browse PC parts and place a simulated order in this Slovak storefront built with Vue 3, TypeScript and Pinia.
 
 ![Checkout for a sample €100 order](docs/checkout.png)
 
@@ -13,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Search for **Corsair Vengeance**, open the product, add it to the cart and check out. The receipt survives a refresh in the same browser. Hash routing keeps deep links working on static hosts. The [Pages demo](https://1parad0x.github.io/pc-eshop/) may run an older build.
+Search for **Corsair Vengeance**, open the product, add it to the cart and check out. The receipt survives a refresh in the same browser. Hash routing keeps deep links working on static hosts.
 
 ## How totals work
 
@@ -30,6 +32,12 @@ npm run verify
 
 This runs pricing and Pinia tests, `npm run build` (type check and Vite 7 production build) and a Chromium checkout against the built app.
 
-No backend, payments, shipping or email. Clearing site data removes orders. Quantities range from 1 to 999 per item. Catalog data is illustrative and remote images may be unavailable. GPU reference specs come from [NVIDIA](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/) and [AMD](https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html).
+On pushes to `main`, [GitHub Actions](.github/workflows/verify.yml) publishes the verified `dist/` directory to GitHub Pages.
 
-By [1Parad0x](https://github.com/1Parad0x) · MIT
+## Demo limits
+
+There’s no backend, payment processing, shipping or email. Clearing site data removes orders. Quantities range from 1 to 999 per item. Catalog data is illustrative and remote images may be unavailable. GPU reference specs come from [NVIDIA](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/) and [AMD](https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html).
+
+## License
+
+The original code is [MIT licensed](LICENSE). Product names, remote product photos and third-party fonts belong to their respective owners.
