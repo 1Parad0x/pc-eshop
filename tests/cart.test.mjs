@@ -134,3 +134,14 @@ test("failed storage operations and stale tabs never report success", () => {
   cart.load();
   assert.equal(cart.locked, true);
 });
+
+test("adding more than the remaining quantity reports the limit without changing the saved cart", () => {
+  cart.addToCart(product, 998);
+  const saved = raw;
+  assert.equal(cart.addToCart(product, 2), false);
+  assert.match(cart.error, /999/);
+  assert.equal(raw, saved);
+  assert.equal(cart.itemsCount, 998);
+  assert.equal(cart.addToCart(product), true);
+  assert.equal(cart.error, "");
+});

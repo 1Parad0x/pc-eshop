@@ -14,7 +14,7 @@ const failed = ref("");
     referrerpolicy="no-referrer"
     @error="failed = product.image"
   />
-  <span v-else class="missing-image" :aria-label="product.name"
+  <span v-else role="img" class="missing-image" :aria-label="product.name"
     >Bez obrázka</span
   >
 </template>

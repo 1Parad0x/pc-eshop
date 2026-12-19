@@ -177,7 +177,7 @@
   position: absolute;
   top: -6px;
   right: -6px;
-  background: linear-gradient(135deg, var(--danger), #ff2d55);
+  background: linear-gradient(135deg, #c51d38, #b91846);
   color: #fff;
   font-size: 0.65rem;
   font-weight: 800;

@@ -31,7 +31,7 @@
       <p class="total-label">Spolu:</p>
       <p class="total-price">{{ formattedTotal }}</p>
     </div>
-    <button class="remove-btn" @click="removeItem" title="Odstrániť z košíka">
+    <button class="remove-btn" @click="removeItem" :aria-label="`Odstrániť ${item.product.name} z košíka`" title="Odstrániť z košíka">
       🗑️
     </button>
   </div>

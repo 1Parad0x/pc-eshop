@@ -40,9 +40,9 @@
             </div>
 
             <div class="quantity-selector" v-if="product.inStock">
-              <button class="quantity-btn" @click="decrementQuantity">−</button>
+              <button class="quantity-btn" aria-label="Znížiť počet" :disabled="quantity <= 1" @click="decrementQuantity">−</button>
               <span class="quantity-value">{{ quantity }}</span>
-              <button class="quantity-btn" @click="incrementQuantity">+</button>
+              <button class="quantity-btn" aria-label="Zvýšiť počet" :disabled="quantity >= 999" @click="incrementQuantity">+</button>
             </div>
 
             <div class="purchase-actions">
@@ -91,6 +91,7 @@
 </template>
 
 <script lang="ts">
+import { cents, formatPrice } from "@/pricing";
 import ProductImage from "@/components/ProductImage.vue";
 import { defineComponent } from "vue";
 import { useProductsStore } from "@/stores/products";
@@ -122,7 +123,7 @@ export default defineComponent({
       return this.productsStore.getProductById(id);
     },
     formattedPrice() {
-      return this.product ? `${this.product.price.toFixed(2)} €` : "";
+      return this.product ? formatPrice(cents(this.product.price)) : "";
     },
     categoryName() {
       if (!this.product) return "";

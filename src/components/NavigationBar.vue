@@ -13,9 +13,9 @@
         </div>
 
         <div class="nav-actions">
-          <router-link to="/cart" class="cart-button" :aria-label="`Košík (${cartStore.itemsCount})`">
-            <span class="cart-icon">🛒</span>
-            <span v-if="cartStore.itemsCount > 0" class="cart-badge">{{
+          <router-link to="/cart" class="cart-button" :aria-label="`Košík ${cartStore.itemsCount}`">
+            <span aria-hidden="true" class="cart-icon">🛒</span>
+            <span aria-hidden="true" v-if="cartStore.itemsCount > 0" class="cart-badge">{{
               cartStore.itemsCount
             }}</span>
           </router-link>

@@ -237,7 +237,7 @@
   transition: all 0.3s;
   cursor: pointer;
   font-size: 16px;
-  width: 300px;
+  width: min(300px, 100%);
 }
 
 .hero-btn:hover {
@@ -288,7 +288,7 @@
 
 .features-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: var(--spacing-2xl);
   max-width: 1400px;
   margin: 0 auto;
@@ -588,9 +588,9 @@
     width: 100%;
   }
 
-  .hero-actions .btn {
-    width: 100%;
-  }
+  .hero-btn { padding: 18px 10px; }
+  .features-grid { padding: 0; }
+  .feature-card { margin: 0; padding: 24px; }
 
   .home-view .products-grid {
     grid-template-columns: 1fr;

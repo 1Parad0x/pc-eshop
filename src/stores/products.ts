@@ -53,7 +53,7 @@ export const useProductsStore = defineStore("products", {
         image:
           "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/Memory/vengeance-rgb-ddr5-wht-config/Gallery/Vengeance-RGB-DDR5-2UP-WHITE_10.webp",
         description: "Vysokorýchlostná DDR5 RAM s RGB osvetlením.",
-        specs: ["32GB (2x16GB)", "DDR5-6000 MHz", "CL36", "RGB osvetlenie"],
+        specs: ["32 GB (2 × 16 GB)", "DDR5-6000 (6 000 MT/s)", "CL36", "RGB osvetlenie"],
         inStock: true,
         rating: 4.7,
       },
@@ -157,7 +157,7 @@ export const useProductsStore = defineStore("products", {
           "https://dlcdnwebimgs.asus.com/gain/df7da385-bb99-4c6d-84fb-98aa5ae8eea2/",
         description: "Grafická karta so 16 GB pamäte GDDR6.",
         specs: [
-          "16GB GDDR6",
+          "16 GB GDDR6",
           "4 096 stream procesorov",
           "Boost až 2 970 MHz",
           "304 W TBP",
@@ -172,7 +172,7 @@ export const useProductsStore = defineStore("products", {
         price: 299,
         image: "https://i.ebayimg.com/images/g/ExoAAOSwdm9mXno~/s-l1200.png",
         description: "Prémiová DDR5 pamäť s RGB a vysokou frekvenciou.",
-        specs: ["64GB (2x32GB)", "DDR5-6400 MHz", "CL32", "RGB osvetlenie"],
+        specs: ["64 GB (2 × 32 GB)", "DDR5-6400 (6 400 MT/s)", "CL32", "RGB osvetlenie"],
         inStock: true,
         rating: 4.8,
       },

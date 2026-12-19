@@ -131,8 +131,14 @@ export const useCartStore = defineStore("cart", {
       const current = useProductsStore().getProductById(product.id);
       if (!current?.inStock || !validQuantity(quantity)) return;
       const item = this.items.find((row) => row.product.id === current.id);
-      if (item)
-        return this.updateQuantity(current.id, item.quantity + quantity);
+      if (item) {
+        const next = item.quantity + quantity;
+        if (!validQuantity(next)) {
+          this.error = "V košíku môžete mať najviac 999 kusov jedného produktu.";
+          return false;
+        }
+        return this.updateQuantity(current.id, next);
+      }
       return this.persist([...this.items, { product: current, quantity }]);
     },
 

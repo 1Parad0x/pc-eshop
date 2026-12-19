@@ -32,12 +32,12 @@
 
         <button
           class="btn btn-primary btn-sm add-to-cart-btn"
+          v-if="product.inStock"
           :aria-label="isInCart ? 'V košíku' : 'Pridať do košíka'"
-          :disabled="!product.inStock || isInCart"
+          :disabled="isInCart"
           @click="handleAddToCart"
         >
           <span v-if="isInCart">✓</span>
-          <span v-else-if="!product.inStock">Nedostupné</span>
           <span v-else>🛒</span>
         </button>
       </div>
@@ -46,6 +46,7 @@
 </template>
 
 <script lang="ts">
+import { cents, formatPrice } from "@/pricing";
 import ProductImage from "@/components/ProductImage.vue";
 import { defineComponent, type PropType } from "vue";
 import type { Product } from "@/types";
@@ -70,7 +71,7 @@ export default defineComponent({
       return useProductsStore();
     },
     formattedPrice() {
-      return `${this.product.price.toFixed(2)} €`;
+      return formatPrice(cents(this.product.price));
     },
     truncatedDescription() {
       if (this.product.description.length > 100) {

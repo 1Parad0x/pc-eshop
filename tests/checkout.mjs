@@ -37,6 +37,15 @@ try {
       });
   };
 
+  await page.goto(url);
+  await page.waitForSelector(".hero-btn");
+  await resize(320, 720);
+  const clipped = await page.locator(".hero-btn, .feature-card").evaluateAll(nodes =>
+    nodes.some(node => node.getBoundingClientRect().right > innerWidth),
+  );
+  assert.equal(clipped, false, "Home page content exceeds the viewport");
+  await page.press(".hero-btn", "Enter");
+  await page.waitForSelector(".products-view");
   await page.goto(url + "products/1bad");
   await page.waitForSelector(".not-found");
   await page.goto(url + "products");
@@ -65,10 +74,20 @@ try {
   await page.goBack();
   await page.waitForSelector(".products-view");
   await page.click(".cart-button");
+  await page.press(".remove-btn", "Enter");
+  await page.waitForSelector(".empty-cart");
+  assert.equal(await page.locator(".cart-badge").count(), 0);
+  await page.reload();
+  await page.waitForSelector(".empty-cart");
+  await page.goto(url + "products/3");
+  await page.click(".btn-add-to-cart");
+  await page.click(".cart-button");
   const input = page.locator(".quantity-input");
   for (const [value, expected] of [
     ["2", "2"],
     ["1.5", "2"],
+    ["-1", "2"],
+    ["1000", "2"],
     ["1", "1"],
   ]) {
     await input.fill(value);
