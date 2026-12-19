@@ -1,120 +1,169 @@
 import { defineStore } from "pinia";
-import type { Product, CartItem, Order } from "@/types";
+import type { Product, CartItem, Order, LegacyOrder } from "../types/index.ts";
+import { calculate, orderLines, validQuantity } from "../pricing.ts";
+import { useProductsStore } from "./products.ts";
+
+type HistoryEntry = Order | LegacyOrder;
+
+function validOrder(order: HistoryEntry) {
+  if (
+    typeof order.id !== "string" ||
+    !order.id ||
+    typeof order.date !== "string" ||
+    !Number.isFinite(Date.parse(order.date)) ||
+    !Array.isArray(order.items) ||
+    !order.items.length
+  )
+    return false;
+
+  if (order.version === undefined) {
+    if (!Number.isFinite(order.total) || order.total < 0) return false;
+    return order.items.every(
+      ({ product, quantity }) =>
+        validQuantity(quantity) &&
+        Number.isSafeInteger(product.id) &&
+        typeof product.name === "string" &&
+        Number.isFinite(product.price) &&
+        product.price >= 0,
+    );
+  }
+  if (
+    order.version !== 2 ||
+    order.currency !== "EUR" ||
+    !order.items.every(
+      (line) => Number.isSafeInteger(line.id) && typeof line.name === "string",
+    )
+  )
+    return false;
+  const expected = calculate(order.items);
+  return (
+    order.subtotalCents === expected.subtotalCents &&
+    order.taxCents === expected.taxCents &&
+    order.shippingCents === expected.shippingCents &&
+    order.totalCents === expected.totalCents
+  );
+}
+
+function restore(raw: string): { items: CartItem[]; orders: HistoryEntry[] } {
+  const data = JSON.parse(raw);
+  if (
+    (data.version !== undefined && data.version !== 2) ||
+    !Array.isArray(data.items) ||
+    !Array.isArray(data.orders) ||
+    !data.orders.every(validOrder)
+  )
+    throw Error("Invalid cart history");
+
+  const catalog = useProductsStore();
+  const items: CartItem[] = [];
+  for (const line of data.items) {
+    const id = data.version === 2 ? line.id : line.product.id;
+    const product = catalog.getProductById(id);
+    if (
+      !product?.inStock ||
+      !validQuantity(line.quantity) ||
+      items.some((item) => item.product.id === id)
+    )
+      throw Error("Invalid cart item");
+    items.push({ product, quantity: line.quantity });
+  }
+  return { items, orders: data.orders };
+}
 
 export const useCartStore = defineStore("cart", {
   state: () => ({
     items: [] as CartItem[],
-    orders: [] as Order[],
+    orders: [] as HistoryEntry[],
+    error: "",
+    saved: null as string | null,
+    locked: false,
   }),
 
   getters: {
-    itemsCount(state) {
-      return state.items.reduce((sum, item) => sum + item.quantity, 0);
-    },
-
-    totalPrice(state) {
-      return state.items.reduce(
-        (sum, item) => sum + item.product.price * item.quantity,
-        0,
-      );
-    },
-
-    isInCart: (state) => (id: number) => {
-      return state.items.some((item) => item.product.id === id);
-    },
+    itemsCount: (state) =>
+      state.items.reduce((sum, item) => sum + item.quantity, 0),
+    totals: (state) => calculate(orderLines(state.items)),
+    isInCart: (state) => (id: number) =>
+      state.items.some((item) => item.product.id === id),
   },
 
   actions: {
-    getItem(id: number) {
-      return this.items.find((item) => item.product.id === id);
-    },
-
     load() {
-      const saved = localStorage.getItem("cart");
-      if (!saved) return;
-
       try {
-        const data = JSON.parse(saved);
-        this.items = data.items || [];
-        this.orders = data.orders || [];
-      } catch (e) {
-        console.error("Error:", e);
+        const raw = localStorage.getItem("cart");
+        const cart = raw === null ? { items: [], orders: [] } : restore(raw);
+        this.$patch({ ...cart, saved: raw, locked: false, error: "" });
+      } catch {
+        this.locked = true;
+        this.error =
+          "Košík sa nedá načítať. Uložené údaje zostali nezmenené. Skontrolujte úložisko a obnovte stránku.";
       }
     },
 
-    save() {
-      localStorage.setItem(
-        "cart",
-        JSON.stringify({
-          items: this.items,
-          orders: this.orders,
-        }),
-      );
+    // Write the entire change once, before replacing the visible state.
+    persist(items: CartItem[], history?: HistoryEntry[]) {
+      const orders = history ?? this.orders;
+      if (this.locked) return false;
+      try {
+        if (localStorage.getItem("cart") !== this.saved) {
+          this.error = "Košík sa zmenil v inom okne. Obnovte stránku.";
+          return false;
+        }
+        const saved = JSON.stringify({
+          version: 2,
+          items: items.map(({ product, quantity }) => ({
+            id: product.id,
+            quantity,
+          })),
+          orders,
+        });
+        localStorage.setItem("cart", saved);
+        this.$patch({ items, orders, saved, error: "" });
+        return true;
+      } catch {
+        this.error =
+          "Zmeny sa nepodarilo uložiť. Skontrolujte úložisko a skúste to znova.";
+        return false;
+      }
     },
 
-    addToCart(product: Product) {
-      const item = this.getItem(product.id);
-
-      if (item) item.quantity++;
-      else this.items.push({ product, quantity: 1 });
-
-      this.save();
+    addToCart(product: Product, quantity = 1) {
+      const current = useProductsStore().getProductById(product.id);
+      if (!current?.inStock || !validQuantity(quantity)) return;
+      const item = this.items.find((row) => row.product.id === current.id);
+      if (item)
+        return this.updateQuantity(current.id, item.quantity + quantity);
+      return this.persist([...this.items, { product: current, quantity }]);
     },
 
     updateQuantity(id: number, quantity: number) {
-      const item = this.getItem(id);
-      if (!item) return;
-
-      if (quantity <= 0) {
-        this.removeFromCart(id);
-        return;
-      }
-
-      item.quantity = quantity;
-      this.save();
-    },
-
-    incrementQuantity(id: number) {
-      const item = this.getItem(id);
-      if (item) {
-        item.quantity++;
-        this.save();
-      }
-    },
-
-    decrementQuantity(id: number) {
-      const item = this.getItem(id);
-      if (item) {
-        this.updateQuantity(id, item.quantity - 1);
-      }
+      if (!validQuantity(quantity) || !this.isInCart(id)) return false;
+      return this.persist(
+        this.items.map((item) =>
+          item.product.id === id ? { ...item, quantity } : item,
+        ),
+      );
     },
 
     removeFromCart(id: number) {
-      this.items = this.items.filter((item) => item.product.id !== id);
-      this.save();
+      this.persist(this.items.filter((item) => item.product.id !== id));
     },
 
     clearCart() {
-      this.items = [];
-      this.save();
+      this.persist([]);
     },
 
-    checkout() {
+    checkout(): Order | undefined {
+      if (!this.items.length) return;
       const order: Order = {
-        id: `ORD-${Date.now()}`,
-        items: this.items.map((i) => ({
-          product: { ...i.product },
-          quantity: i.quantity,
-        })),
-        total: this.totalPrice,
+        version: 2,
+        id: `ORD-${crypto.randomUUID()}`,
         date: new Date().toISOString(),
+        currency: "EUR",
+        items: orderLines(this.items),
+        ...this.totals,
       };
-
-      this.orders.push(order);
-      this.clearCart();
-      this.save();
-
-      return order;
+      if (this.persist([], [...this.orders, order])) return order;
     },
   },
 });

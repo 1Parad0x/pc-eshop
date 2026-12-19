@@ -21,9 +21,33 @@ export interface Category {
   icon: string;
 }
 
-export interface Order {
+export interface OrderLine {
+  id: number;
+  name: string;
+  unitCents: number;
+  quantity: number;
+}
+
+export interface Totals {
+  subtotalCents: number;
+  shippingCents: number;
+  taxCents: number;
+  totalCents: number;
+}
+
+export interface Order extends Totals {
+  version: 2;
   id: string;
+  date: string;
+  currency: "EUR";
+  items: OrderLine[];
+}
+
+// The original checkout saved only the goods total in euros.
+export interface LegacyOrder {
+  version?: never;
+  id: string;
+  date: string;
   items: CartItem[];
   total: number;
-  date: string;
 }

@@ -396,7 +396,7 @@
 }
 
 /* Responsive */
-@media (max-width: 968px) {
+@media (max-width: 1240px) {
   .cart-view .cart-content {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -404,7 +404,6 @@
 
   .cart-view .cart-summary {
     position: static;
-    order: -1;
     margin-bottom: 20px;
   }
 }
@@ -415,7 +414,7 @@
   }
 
   .cart-view .cart-content {
-    padding: 0 20px;
+    padding: 0;
   }
 
   .cart-view .page-title {

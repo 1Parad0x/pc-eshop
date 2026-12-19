@@ -1,7 +1,7 @@
 <template>
   <div class="cart-item">
     <router-link :to="`/products/${item.product.id}`" class="item-image">
-      <img :src="item.product.image" :alt="item.product.name" />
+      <ProductImage :product="item.product" />
     </router-link>
     <div class="item-details">
       <router-link :to="`/products/${item.product.id}`" class="item-title-link">
@@ -13,7 +13,7 @@
     <div class="item-quantity">
       <button
         class="quantity-btn"
-        @click="decrementQuantity"
+        aria-label="Znížiť počet" @click="decrementQuantity"
         :disabled="item.quantity <= 1"
       >
         -
@@ -23,9 +23,9 @@
         class="quantity-input"
         :value="item.quantity"
         @change="handleQuantityChange"
-        min="1"
+        min="1" max="999" aria-label="Počet kusov"
       />
-      <button class="quantity-btn" @click="incrementQuantity">+</button>
+      <button class="quantity-btn" aria-label="Zvýšiť počet" :disabled="item.quantity >= 999" @click="incrementQuantity">+</button>
     </div>
     <div class="item-total">
       <p class="total-label">Spolu:</p>
@@ -38,7 +38,9 @@
 </template>
 
 <script lang="ts">
+import ProductImage from "@/components/ProductImage.vue";
 import { defineComponent } from "vue";
+import { cents, formatPrice } from "@/pricing";
 import type { CartItem } from "@/types";
 import { useCartStore } from "@/stores/cart";
 import { useProductsStore } from "@/stores/products";
@@ -46,6 +48,7 @@ import "@/assets/styles/components/CartItem.css";
 
 export default defineComponent({
   name: "CartItem",
+  components: { ProductImage },
   props: {
     item: {
       type: Object as () => CartItem,
@@ -60,10 +63,10 @@ export default defineComponent({
       return useProductsStore();
     },
     formattedPrice() {
-      return `${this.item.product.price.toFixed(2)} €`;
+      return formatPrice(cents(this.item.product.price));
     },
     formattedTotal() {
-      return `${(this.item.product.price * this.item.quantity).toFixed(2)} €`;
+      return formatPrice(cents(this.item.product.price) * this.item.quantity);
     },
     categoryName() {
       const category = this.productsStore.categories.find(
@@ -74,17 +77,14 @@ export default defineComponent({
   },
   methods: {
     incrementQuantity() {
-      this.cartStore.incrementQuantity(this.item.product.id);
+      this.cartStore.updateQuantity(this.item.product.id, this.item.quantity + 1);
     },
     decrementQuantity() {
-      this.cartStore.decrementQuantity(this.item.product.id);
+      this.cartStore.updateQuantity(this.item.product.id, this.item.quantity - 1);
     },
     handleQuantityChange(event: Event) {
       const target = event.target as HTMLInputElement;
-      const value = parseInt(target.value);
-      if (!isNaN(value) && value > 0) {
-        this.cartStore.updateQuantity(this.item.product.id, value);
-      } else {
+      if (!this.cartStore.updateQuantity(this.item.product.id, target.valueAsNumber)) {
         target.value = this.item.quantity.toString();
       }
     },

@@ -1,25 +1,25 @@
-<script lang="ts">
+<script setup lang="ts">
 import NavigationBar from "@/components/NavigationBar.vue";
 import { useCartStore } from "@/stores/cart";
 
-export default {
-  name: "App",
-  components: { NavigationBar },
-
-  mounted() {
-    const cartStore = useCartStore();
-    cartStore.load();
-  },
-};
+const cart = useCartStore();
+cart.load();
 </script>
 
 <template>
-  <div id="app">
-    <NavigationBar />
-    <RouterView />
-  </div>
+  <NavigationBar />
+  <p v-if="cart.error" role="alert">{{ cart.error }}</p>
+  <RouterView />
 </template>
 
 <style>
-@import "@/assets/styles/main.css";
+[role="alert"] {
+  position: sticky;
+  top: 5rem;
+  z-index: 20;
+  padding: 1rem;
+  background: #651c2b;
+  color: white;
+  text-align: center;
+}
 </style>

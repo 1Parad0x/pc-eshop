@@ -19,12 +19,12 @@ export const useProductsStore = defineStore("products", {
         image:
           "https://decisive-angel-514477a09e.media.strapiapp.com/nvidia_rtx_5090_23c99cc315.png",
         description:
-          "Najvýkonnejšia herná grafická karta na trhu s 24GB GDDR6X pamäťou.",
+          "Grafická karta s 32 GB pamäte GDDR7.",
         specs: [
-          "24GB GDDR6X",
-          "16384 CUDA jadier",
-          "Boost Clock: 2.52 GHz",
-          "450W TDP",
+          "32 GB GDDR7",
+          "21 760 CUDA jadier",
+          "Boost Clock: 2,41 GHz",
+          "575 W TGP",
         ],
         inStock: true,
         rating: 4.9,
@@ -34,7 +34,7 @@ export const useProductsStore = defineStore("products", {
         name: "AMD Ryzen 9 7950X",
         category: "cpu",
         price: 699,
-        image: "https://mtech.am/assets/images/b4/b43a59_Ryzen-9-7950x--1.png",
+        image: "",
         description: "16-jadrový procesor s vysokým výkonom pre náročné úlohy.",
         specs: [
           "16 jadier / 32 vlákien",
@@ -49,7 +49,7 @@ export const useProductsStore = defineStore("products", {
         id: 3,
         name: "Corsair Vengeance DDR5 32GB",
         category: "ram",
-        price: 159,
+        price: 100,
         image:
           "https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/Memory/vengeance-rgb-ddr5-wht-config/Gallery/Vengeance-RGB-DDR5-2UP-WHITE_10.webp",
         description: "Vysokorýchlostná DDR5 RAM s RGB osvetlením.",
@@ -97,7 +97,6 @@ export const useProductsStore = defineStore("products", {
         specs: [
           "360mm radiátor",
           "RGB ventilátory",
-          "LCD displej",
           "Kompatibilita: Intel/AMD",
         ],
         inStock: true,
@@ -156,12 +155,12 @@ export const useProductsStore = defineStore("products", {
         price: 999,
         image:
           "https://dlcdnwebimgs.asus.com/gain/df7da385-bb99-4c6d-84fb-98aa5ae8eea2/",
-        description: "Výkonná grafická karta s RDNA 3 architektúrou.",
+        description: "Grafická karta so 16 GB pamäte GDDR6.",
         specs: [
           "16GB GDDR6",
-          "6144 Stream Processors",
-          "Boost Clock: 2.5 GHz",
-          "355W TDP",
+          "4 096 stream procesorov",
+          "Boost až 2 970 MHz",
+          "304 W TBP",
         ],
         inStock: true,
         rating: 4.6,
@@ -182,8 +181,7 @@ export const useProductsStore = defineStore("products", {
         name: "WD Black SN850X 4TB",
         category: "storage",
         price: 399,
-        image:
-          "https://www.pgs.sk/images/data/product/472/wd-black-sn850x-ssd-2tb-m-2-nvme-gen4-7300-6600-mbps-wds400t2x0e-472929.jpg",
+        image: "",
         description: "Vysoko výkonný herný NVMe SSD.",
         specs: [
           "4TB kapacita",
@@ -219,7 +217,7 @@ export const useProductsStore = defineStore("products", {
       }
 
       if (state.searchQuery) {
-        const query = state.searchQuery.toLowerCase();
+        const query = state.searchQuery.trim().toLowerCase();
         result = result.filter(
           (p) =>
             p.name.toLowerCase().includes(query) ||
