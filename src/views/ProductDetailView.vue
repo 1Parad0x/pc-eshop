@@ -16,7 +16,7 @@
       <div v-else class="product-detail">
         <div class="product-images">
           <div class="main-image">
-            <img :src="product.image" :alt="product.name" />
+            <ProductImage :product="product" />
           </div>
         </div>
 
@@ -61,7 +61,7 @@
           </div>
 
           <div class="product-specs">
-            <h3 class="specs-title">Špecifikácie</h3>
+            <h3 class="specs-title">Ukážkové špecifikácie</h3>
             <ul class="specs-list">
               <li
                 v-for="(spec, index) in product.specs"
@@ -91,6 +91,7 @@
 </template>
 
 <script lang="ts">
+import ProductImage from "@/components/ProductImage.vue";
 import { defineComponent } from "vue";
 import { useProductsStore } from "@/stores/products";
 import { useCartStore } from "@/stores/cart";
@@ -100,7 +101,7 @@ import "@/assets/styles/views/ProductDetailView.css";
 export default defineComponent({
   name: "ProductDetailView",
   components: {
-    ProductCard,
+    ProductImage, ProductCard,
   },
   data() {
     return {
@@ -115,7 +116,9 @@ export default defineComponent({
       return useCartStore();
     },
     product() {
-      const id = parseInt(this.$route.params.id as string);
+      const raw = String(this.$route.params.id);
+      if (!/^[1-9]\d*$/.test(raw)) return;
+      const id = Number(raw);
       return this.productsStore.getProductById(id);
     },
     formattedPrice() {
@@ -136,26 +139,21 @@ export default defineComponent({
         .slice(0, 4);
     },
   },
+  watch: {
+    "$route.params.id"() { this.quantity = 1; },
+  },
   methods: {
     incrementQuantity() {
-      this.quantity++;
+      if (this.quantity < 999) this.quantity++;
     },
     decrementQuantity() {
       if (this.quantity > 1) {
         this.quantity--;
       }
     },
-    validateQuantity() {
-      if (this.quantity < 1) {
-        this.quantity = 1;
-      }
-    },
     handleAddToCart() {
       if (this.product && this.product.inStock) {
-        for (let i = 0; i < this.quantity; i++) {
-          this.cartStore.addToCart(this.product);
-        }
-        this.quantity = 1;
+        if (this.cartStore.addToCart(this.product, this.quantity)) this.quantity = 1;
       }
     },
   },

@@ -73,3 +73,10 @@
   background: rgba(0, 0, 0, 0.2);
   opacity: 1;
 }
+@media (max-width: 1024px) {
+  .category-filter { padding: 12px; margin: 0; border-radius: 18px; }
+  .filter-title { margin-bottom: 8px; }
+  .category-list { display: flex; overflow-x: auto; gap: 8px; padding: 6px; }
+  .category-btn { flex: none; width: auto; gap: 8px; padding: 10px 12px; margin: 0; }
+  .category-btn:hover, .category-btn.active:hover { transform: none; }
+}

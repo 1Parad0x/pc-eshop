@@ -4,6 +4,7 @@
       <span class="search-icon">🔍</span>
       <input
         type="text"
+        aria-label="Hľadať produkty"
         class="search-input"
         placeholder="Hľadať produkty..."
         :value="productsStore.searchQuery"

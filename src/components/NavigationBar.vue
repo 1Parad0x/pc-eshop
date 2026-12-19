@@ -2,7 +2,7 @@
   <nav class="navbar">
     <div class="container">
       <div class="navbar-content">
-        <router-link to="/" class="logo">
+        <router-link to="/" aria-label="PC Components" class="logo">
           <span class="logo-icon">⚡</span>
           <span class="logo-text">PC Components</span>
         </router-link>
@@ -13,7 +13,7 @@
         </div>
 
         <div class="nav-actions">
-          <router-link to="/cart" class="cart-button">
+          <router-link to="/cart" class="cart-button" :aria-label="`Košík (${cartStore.itemsCount})`">
             <span class="cart-icon">🛒</span>
             <span v-if="cartStore.itemsCount > 0" class="cart-badge">{{
               cartStore.itemsCount

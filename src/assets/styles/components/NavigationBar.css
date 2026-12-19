@@ -204,28 +204,7 @@
 }
 
 @media (max-width: 768px) {
-  .navbar-content {
-    height: 64px;
-    gap: 24px;
-  }
-
-  .nav-links {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 1300;
-    background: rgba(8, 8, 10, 0.92);
-    backdrop-filter: blur(40px) saturate(150%);
-    justify-content: space-around;
-    padding: 16px;
-    border-radius: 0;
-    border-top: 0.5px solid var(--border);
-    box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.6);
-  }
-
-  .nav-link {
-    font-size: 0.75rem;
-    padding: 8px 12px;
-  }
+  .navbar-content { height: 64px; padding: 0; gap: 8px; }
+  .nav-link { font-size: .85rem; padding: 8px; }
+  .logo-text { display: none; }
 }

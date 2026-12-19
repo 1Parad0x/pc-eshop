@@ -2,7 +2,7 @@
 .search-bar {
   width: 100%;
   max-width: 600px;
-  margin: 32px 0;
+  margin: 24px auto;
   position: relative;
   z-index: 5;
 }
@@ -58,7 +58,7 @@
 }
 
 .search-input::placeholder {
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .clear-btn {

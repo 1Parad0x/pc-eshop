@@ -557,7 +557,7 @@
   transform: translateX(4px);
 }
 
-.products-grid {
+.home-view .products-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: var(--spacing-2xl);
@@ -577,7 +577,7 @@
     gap: var(--spacing-lg);
   }
 
-  .products-grid {
+  .home-view .products-grid {
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   }
 }
@@ -592,7 +592,7 @@
     width: 100%;
   }
 
-  .products-grid {
+  .home-view .products-grid {
     grid-template-columns: 1fr;
   }
 }

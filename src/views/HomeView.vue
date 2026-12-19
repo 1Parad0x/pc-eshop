@@ -7,8 +7,7 @@
             Zostavte si <span class="gradient-text">dokonalý</span> počítač
           </h1>
           <p class="hero-description">
-            Najlepšie PC komponenty za najlepšie ceny. Procesory, grafické
-            karty, RAM pamäte a všetko čo potrebujete!
+            Vyskúšajte si výber komponentov a nákup v ukážkovom obchode.
           </p>
           <div class="hero-actions">
             <router-link to="/products" class="hero-btn">
@@ -25,23 +24,23 @@
         <div class="features-grid">
           <div class="feature-card card">
             <div class="feature-icon">⚡</div>
-            <h3 class="feature-title">Rýchle dodanie</h3>
+            <h3 class="feature-title">Výber dielov</h3>
             <p class="feature-description">
-              Doručenie do 24 hodín pre skladové položky
+              Hľadajte podľa názvu alebo kategórie
             </p>
           </div>
           <div class="feature-card card">
             <div class="feature-icon">💰</div>
-            <h3 class="feature-title">Najlepšie ceny</h3>
+            <h3 class="feature-title">Prehľad cien</h3>
             <p class="feature-description">
-              Konkurenčné ceny a pravidelné akcie
+              Pozrite si modelový výpočet dopravy a DPH
             </p>
           </div>
           <div class="feature-card card">
             <div class="feature-icon">🛡️</div>
-            <h3 class="feature-title">Záruka</h3>
+            <h3 class="feature-title">Bez platby</h3>
             <p class="feature-description">
-              Rozšírená záruka na všetky komponenty
+              Objednávka zostane vo vašom prehliadači
             </p>
           </div>
         </div>

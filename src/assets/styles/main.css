@@ -99,7 +99,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   overflow-x: hidden;
 }
 
@@ -708,7 +707,7 @@ a.link-underline:hover::after {
 }
 
 *:focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 3px solid #ffcc69;
   outline-offset: 4px;
   border-radius: var(--radius-sm);
 }
@@ -734,6 +733,7 @@ a.link-underline:hover::after {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }

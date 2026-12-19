@@ -7,6 +7,7 @@
         :key="category.id"
         class="category-btn"
         :class="{ active: productsStore.selectedCategory === category.id }"
+        :aria-pressed="productsStore.selectedCategory === category.id"
         @click="selectCategory(category.id)"
       >
         <span class="category-icon">{{ category.icon }}</span>
@@ -31,7 +32,7 @@ export default defineComponent({
   },
   methods: {
     selectCategory(categoryId: string) {
-      this.productsStore.setCategory(categoryId);
+      this.$router.push({ query: categoryId === "all" ? {} : { category: categoryId } });
     },
     getProductCount(categoryId: string) {
       if (categoryId === "all") {

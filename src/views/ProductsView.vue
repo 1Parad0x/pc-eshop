@@ -3,6 +3,7 @@
     <div class="container">
       <div class="page-header">
         <h1 class="page-title">Všetky produkty</h1>
+        <p>Údaje, ceny a hodnotenia sú ilustračné.</p>
         <SearchBar />
       </div>
 
@@ -60,13 +61,17 @@ export default defineComponent({
   methods: {
     clearFilters() {
       this.productsStore.clearFilters();
+      this.$router.replace({ path: "/products" });
     },
   },
-  mounted() {
-    const categoryParam = this.$route.query.category as string;
-    if (categoryParam) {
-      this.productsStore.setCategory(categoryParam);
-    }
+  watch: {
+    "$route.query.category": {
+      immediate: true,
+      handler(value: unknown) {
+        const match = this.productsStore.categories.find(c => c.id === value);
+        this.productsStore.setCategory(match?.id ?? "all");
+      },
+    },
   },
 });
 </script>

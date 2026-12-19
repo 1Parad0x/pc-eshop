@@ -2,7 +2,7 @@
   <div class="product-card card">
     <router-link :to="`/products/${product.id}`" class="product-image-link">
       <div class="product-image">
-        <img :src="product.image" :alt="product.name" />
+        <ProductImage :product="product" />
         <div v-if="!product.inStock" class="out-of-stock-overlay">
           <span>Nie je skladom</span>
         </div>
@@ -32,6 +32,7 @@
 
         <button
           class="btn btn-primary btn-sm add-to-cart-btn"
+          :aria-label="isInCart ? 'V košíku' : 'Pridať do košíka'"
           :disabled="!product.inStock || isInCart"
           @click="handleAddToCart"
         >
@@ -45,6 +46,7 @@
 </template>
 
 <script lang="ts">
+import ProductImage from "@/components/ProductImage.vue";
 import { defineComponent, type PropType } from "vue";
 import type { Product } from "@/types";
 import { useCartStore } from "@/stores/cart";
@@ -53,6 +55,7 @@ import "@/assets/styles/components/ProductCard.css";
 
 export default defineComponent({
   name: "ProductCard",
+  components: { ProductImage },
   props: {
     product: {
       type: Object as PropType<Product>,
